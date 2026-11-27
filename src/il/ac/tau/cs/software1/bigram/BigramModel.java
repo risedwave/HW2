@@ -79,8 +79,31 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        String[] vocab = new String[MAX_VOCABULARY_SIZE];
+        int count=0;
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
+        String line;
+        while((line=reader.readLine())!=null && count<MAX_VOCABULARY_SIZE){
+            String trimmed=line.trim();
+            if(trimmed.isEmpty()){
+                continue;
+            }
+            String[] tokens = trimmed.split("\\s+");
+            for (int i=0; i<tokens.length && count < MAX_VOCABULARY_SIZE; i++){
+                String normalized= normalizeWord(tokens[i]);
+                if (normalized != null && findIndex(vocab, normalized) == ELEMENT_NOT_FOUND){
+                    vocab[count] = normalized;
+                    count++;
+                }
+            }
+        }
+        reader.close();
+        String[] finalVocab= new String[count];
+        for(int i=0; i<count; i++){
+            finalVocab[i]= vocab[i];
+        }
+
+        return finalVocab;
     }
 
     /*
