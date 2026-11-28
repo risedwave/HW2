@@ -11,7 +11,7 @@ public class PacmanPlayer extends PacmanGameObject {
 	protected int score = 0;
 	
 	// TODO (Question 9): add a private field of type InventoryComponent, and initialize it
-	
+	private InventoryComponent component = new InventoryComponent();
 	public PacmanPlayer(PacmanGridComponent initialPosition) {
 		super(initialPosition);
 		imageComponent = new ImageComponent("player");
@@ -46,8 +46,12 @@ public class PacmanPlayer extends PacmanGameObject {
 			// TODO (Question 9): replace the two lines below.
 			// Instead of eating (destroying) the bonus, the player should stash it in the inventory,
 			// but only if it is not too heavy to carry. See the assignment for the exact rules.
-			addScore(bonus.bonusScore);
-			other.destroy();
+			float currentWeight= component.getInventory().getTotalWeight();
+			if(currentWeight + bonus.getWeight() <= component.getMaxWeight()){
+				bonus.getTransformComponent().position = component.getInventoryPosition();
+				component.getInventory().collect(bonus);
+				addScore(bonus.bonusScore);
+			}
 			
 			// Hint: every PacmanBonus is also a Collectible
 			Collectible collectible = (Collectible) other;
@@ -55,8 +59,8 @@ public class PacmanPlayer extends PacmanGameObject {
 	}
 	
 	public InventoryComponent getInventoryComponent() {
-		// TODO (Question 9): return the InventoryComponent field
-		return null;
+		
+		return component;
 	}
 	
 	public void addScore(int bonus) {
