@@ -144,12 +144,12 @@ public class BigramModel {
      */
     public void saveModel(String fileName) throws IOException { // Question 3
         String nl= System.lineSeparator();
-        BufferedWriter vocWriter= new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
-        vocWriter.write(mVocabulary.length+ ' words' + nl);
+        BufferedWriter vocWriter = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
+        vocWriter.write(mVocabulary.length + " words" + nl);
         for (int i=0; i < mVocabulary.length ; i++){
-            writer.write(i + "," + mVocabulary[i] + nl);
+            vocWriter.write(i + "," + mVocabulary[i] + nl);
         }
-        vocWriter.close()
+        vocWriter.close();
         BufferedWriter countsWriter = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
         for (int i=0; i < mBigramCounts.length; i++){
             for (int j=0; j < mBigramCounts[i].length; j++){
